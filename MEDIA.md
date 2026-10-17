@@ -2,7 +2,7 @@
 
 Type: CURRENT-STATE. Audience: whoever maintains the site.
 
-Originals live in the organizer's Box folder `e-NABLE Photos/Build Photos` (`Photo Sources.csv` lists origin and checksum). Everyone pictured agreed to publication (confirmed by the organizer, October 9, 2026). Dates come from photo metadata; dates and counts are not used as outcome claims on the page.
+Originals live in the organizer's Box folder `e-NABLE Photos/Build Photos` (`Photo Sources.csv` lists origin and checksum). Everyone pictured agreed to publication (confirmed by the organizer, October 9, 2026; reconfirmed October 10 for all published photos, including `printer-watch`, which came via Messages). Dates come from photo metadata; dates and counts are not used as outcome claims on the page.
 
 The October 10 working draft displays the team photo, five build photos and one silent video. Photo stems below each have `-800.jpg` and `-1600.jpg` versions unless otherwise noted. Only files in `docs/` are served publicly.
 
