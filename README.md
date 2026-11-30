@@ -1,33 +1,52 @@
 # e-NABLE at W&L website
 
-Type: CURRENT-STATE. Audience: group organizers and website maintainers.
+The one-page site for our student group at Washington and Lee that prints, assembles and adjusts prosthetic hands from e-NABLE's open designs. Live at [onionviolet.github.io/enable-wlu-site](https://onionviolet.github.io/enable-wlu-site/).
 
-A static HTML/CSS page in `docs/`, with small vanilla JavaScript and no build step, accounts, trackers or backend. **The October 10, 2026 design is a working draft pending owner acceptance.** It refines the baseline layout: the group leads, with a W&L student headline in self-hosted Source Serif 4, a short intro and the Instagram link beside the team photo (stacked on phones). The attributed e-NABLE mission quote sits beneath as secondary context. Below are three large candid photos of members at work, then a sideways-scrolling gallery of four build photos and a visitor-controlled video, with no visible captions, then FAQ, Contact and the footer. Cream, navy and amber remain; simpler photo presentation lets the work speak for itself.
+![The top of the page: a headline beside the team photo, then three candid photos of members at work](docs/assets/site.png)
 
-The quote describes the global e-NABLE community. The introduction identifies this group as W&L students learning to build prosthetic hands with e-NABLE's free, open-source designs. The site makes no claims about recipients, deliveries, build counts, chapter listing, university recognition, endorsement or partnerships. Instagram is the only contact route; a monitored inbox and meeting schedule are not confirmed.
+## Huh?
 
-The existing public address is https://onionviolet.github.io/enable-wlu-site/. GitHub Pages serves `docs/`. This revision is saved locally, **not committed, pushed or deployed**. After a future authorized push, check the Pages deployment before treating the public page as updated.
+We're a small group of W&L students building prosthetic hands at the IQ Center, and we needed somewhere to point people who ask "what is that thing you're printing?" This is that place. It's for curious students (any major, no CAD needed) and for anyone who lands on our Instagram and wants more than a grid of photos.
 
-The complete pre-edit `docs/` copy is preserved in `archive/v3-polish-draft-2026-10-09/`. Earlier concepts and review notes are historical, not current design direction. Current screenshots, results and open questions are in [research/phase2/REVIEW.md](research/phase2/REVIEW.md). Research and archives are gitignored local evidence.
+I wanted it to lead with the people, not a mission statement. The e-NABLE quote is there, attributed and a bit smaller, but the first thing you see is us.
 
-## Preview and review
+## The fun parts
 
-```sh
-python3 -m http.server 8770 --bind 127.0.0.1 --directory docs
-```
+- **People first.** A plain student headline, the team photo, then three candid shots of members at work. Nobody posed in front of a banner.
+- **A sideways build gallery.** Four build photos and a short video scroll in one row, snapping photo to photo. On a phone the next one peeks in so you know to swipe. It works by touch, trackpad and keyboard with no JavaScript, and prev/next buttons show up if JS is on.
+- **A silent video that waits for you.** Two fingers closing on a half-built hand. It doesn't load or autoplay until you press play.
+- **No captions, on purpose.** I took them out because the wording might be wrong. Alt text only says what's visible.
+- **Careful about what it claims.** No build counts, no recipients, no partnerships. The quote is about the global e-NABLE community and the page says so. The FAQ points hand requests to the e-NABLE Hub instead of pretending we take them.
+- **One self-hosted font and nothing else.** Source Serif 4 for the headline, system fonts for the rest. No trackers, no third-party requests.
+- **Behaves.** It stays readable with JS off, with reduced motion on, and in dark mode (it stays light). I check it at 320, 390 and 1440 px.
 
-Open http://127.0.0.1:8770/. Review at 320, 390 and 1440 px. Tab through links, native video controls and FAQ summaries. Press Enter on a summary to open or close it. Check reduced motion and JavaScript disabled; every photograph should remain visible. The page stays light when the device prefers dark mode.
+## How?
 
-With Python Playwright and installed Google Chrome, run `python3 research/tools/check_phase2.py` while the server is running. It saves fold/full-page, focus, FAQ, reduced-motion and JavaScript-disabled captures plus measurements in `research/phase2/`. Inspect the screenshots as well as `checks.json`; native video controls have internal keyboard stops that appear as `VIDEO` in the DOM focus log.
+Static HTML, CSS and a 47-line `site.js`. No build step, no backend, no accounts. GitHub Pages serves the `docs/` folder from `main`. Photos come in two sizes with `srcset`, and below-the-fold ones are lazy-loaded.
 
-## Routine editing
+## Run it
 
-- **Copy and facts:** edit `docs/index.html`. Keep the student headline first and the mission visibly quoted and attributed to [Enabling the Future](https://enablingthefuture.org/) beneath it. Preserve the FAQ facts and the distinction between the global community and this initiative.
-- **Contact:** keep both profile links set to `https://www.instagram.com/enablewlu/`, verified from the organizer's screenshot October 9, 2026. Do not promise DM responses or invent a meeting time or email.
-- **Photos and sharing:** see [MEDIA.md](MEDIA.md) for provenance, consent, captions and file locations. Gallery images use `loading="lazy"`, `srcset`, `sizes` and intrinsic dimensions. Portrait filenames ending in `-800` and `-1600` have actual widths of 600 and 1200 px; use actual widths in `srcset`. Photos have no visible captions (removed October 10 because draft wording could be wrong); keep `alt` text to what is visible. The team photo remains the share image; update `og:image` and `og:image:alt` if it changes.
-- **Layout and type:** edit `docs/styles.css`. The gallery is one sideways-scrolling row with scroll snapping: photos keep their proportions at a fixed height (380 px desktop, 300 px phones, capped at 78vw on phones so the next photo peeks in). Add a photo by adding another `figure.build-photo` inside `.gallery`. Body and supporting text are at least 16 px. Source Serif 4 Regular is self-hosted in `docs/fonts/` with its SIL Open Font License; `font-synthesis: none` prevents artificial bold and italic. No fonts or other third-party assets are requested.
-- **Motion and video:** `docs/site.js` adds previous/next buttons under the gallery (the gallery still scrolls by touch, trackpad and keyboard without JS) and uses IntersectionObserver to gently reveal offscreen gallery figures once. It adds the concealment class only when an observer exists; default HTML/CSS is visible without JS. Reduced motion bypasses the observer, disables authored animation/transition/hover effects, and restores photos if the preference changes. Hero entry, photo brightness on hover and progressive native FAQ opening are CSS. Browsers without disclosure animation support still open FAQ normally. Keep video `controls`, `playsinline`, `preload="none"` and its poster; no autoplay or scripted playback.
+1. Clone the repo.
+2. Serve the folder:
 
-## Officer handover
+   ```sh
+   python3 -m http.server 8770 --bind 127.0.0.1 --directory docs
+   ```
 
-Recommended, not established: put GitHub and Instagram under group-controlled ownership, give incoming officers individual access where supported, and keep recovery details in the group's private records. Before handover, document the current owner, collaborators, recovery contact, who checks messages and who can publish. Have the next officer make and preview one small edit before the outgoing officer leaves. Transfer access deliberately; do not put passwords, planning-vault notes or private recipient details in this repository.
+3. Open http://127.0.0.1:8770/.
+
+Pushing to `main` redeploys the live page, so preview first.
+
+To add or swap a photo, [MEDIA.md](MEDIA.md) has the steps and the consent and provenance list. `tools/prepare_media.py` resizes originals into `docs/media/` (needs Pillow and macOS `sips`). The originals live in the club's Box folder, not here.
+
+## Jank
+
+- The only contact route is Instagram. There's no confirmed inbox or meeting schedule, so the page doesn't invent one.
+- Whoever runs the club next needs access to both this repo and the Instagram account. I haven't set up a group-owned handover yet, so do that before the officers change.
+- Photo and video credits are "group members, used with permission". MEDIA.md tracks who agreed.
+
+Agents and contributors: read `CLAUDE.md` if you have it, and keep claims on the page as modest as they are now.
+
+## License
+
+No license file, so all rights reserved on the code and photos. Source Serif 4 is under the SIL Open Font License (copy in `docs/fonts/`). The e-NABLE name and mission quote belong to [Enabling the Future](https://enablingthefuture.org/).
